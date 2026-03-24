@@ -1,0 +1,40 @@
+version: autoresearch-engine.program-manifest.v1
+status: active
+updated_at: "2026-03-24T00:00:00Z"
+
+defaults:
+  fallback_program_path: program.md
+  default_mode: proposal_only
+  decision_authority: mission_control
+  execution_authority: mape_k_orchestrator
+
+programs:
+  - program_id: runtime_opt_kloop_operator_v1
+    status: active
+    target_type: branch
+    target_branch_id: runtime_opt_kloop_operator
+    program_path: programs/branch-optimization/runtime-opt-kloop-operator/program.md
+    objective_contract_path: programs/branch-optimization/runtime-opt-kloop-operator/objective-contract.yaml
+    mode: proposal_only
+    owner: research_control
+    priority: 1
+    inputs:
+      telemetry_paths:
+        - os/data-telemetry/cron-logs/kloop-subsystem-bridge/
+        - os/data-telemetry/cron-logs/delegation-routing-outcomes/
+        - ~/.openclaw/logs/runtime-telemetry.jsonl
+      governance_paths:
+        - os/config/mape-k/branch-ledger.v1.yaml
+        - os/config/mape-k/worktree-route-map.v1.yaml
+    outputs:
+      proposal_root: os/data/research/autoresearch/proposals/
+      telemetry_root: os/data-telemetry/cron-logs/mape-k-orchestrator/
+    required_gates:
+      - mape_k_ledger_sync_check
+      - runtime_opt_switchboard_preflight_v1
+      - promotion_invariant_telemetry_green
+    stop_conditions:
+      max_runs_per_day: 1
+      max_token_budget_per_day: 25000
+      repeated_gate_failures_threshold: 2
+      telemetry_non_green_window_cycles: 3

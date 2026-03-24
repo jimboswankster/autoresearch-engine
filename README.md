@@ -55,6 +55,25 @@ Hi have a look at program.md and let's kick off a new experiment! let's do the s
 
 The `program.md` file is essentially a super lightweight "skill".
 
+## Engine program catalog (federated use)
+
+This engine variant supports a manifest-driven program catalog for branch/meta
+optimization use cases while preserving root `program.md` compatibility.
+
+Canonical files:
+
+- `programs/manifest.v1.yaml`
+- `programs/branch-optimization/runtime-opt-kloop-operator/program.md`
+- `programs/branch-optimization/runtime-opt-kloop-operator/objective-contract.yaml`
+
+Design authority (workspace OS):
+
+- `os/evolution/mape-k-autoresearch-method-layer-design-v1.md`
+
+Public engine design context:
+
+- `docs/FEDERATED_ENGINE_PROGRAM_CATALOG.md`
+
 ## Project structure
 
 ```

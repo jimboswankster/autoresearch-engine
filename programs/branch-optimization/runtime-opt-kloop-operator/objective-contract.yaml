@@ -1,0 +1,41 @@
+version: autoresearch-engine.objective-contract.v1
+status: active
+updated_at: "2026-03-24T00:00:00Z"
+
+program_id: runtime_opt_kloop_operator_v1
+target_branch_id: runtime_opt_kloop_operator
+
+objective:
+  primary_metric:
+    id: kloop_operator_success_rate
+    definition: executed_cycles_without_gate_or_runtime_failure / total_cycles
+    direction: up
+  secondary_metrics:
+    - id: gate_block_rate
+      direction: down
+    - id: cycle_time_to_verified_outcome
+      direction: down
+
+evaluation_window:
+  unit: cycle
+  size: 3
+  min_samples: 3
+
+baseline:
+  artifact_path: os/data-telemetry/cron-logs/mape-k-orchestrator/2026-03-23.jsonl
+  note: Initial baseline from first shadow execution evidence window.
+
+regression_budget:
+  max_primary_metric_drop_absolute: 0.05
+  max_gate_block_rate_increase_absolute: 0.10
+
+promotion_policy:
+  minimum_green_windows: 2
+  requires_telemetry_health_green: true
+  requires_mission_control_acceptance: true
+
+artifact_proof:
+  required_paths:
+    - os/data/research/autoresearch/proposals/
+    - os/data-telemetry/cron-logs/mape-k-orchestrator/
+    - os/data/mape-k/orchestrator/
