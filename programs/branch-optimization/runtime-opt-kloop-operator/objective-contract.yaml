@@ -33,6 +33,11 @@ promotion_policy:
   minimum_green_windows: 2
   requires_telemetry_health_green: true
   requires_mission_control_acceptance: true
+  hitl_warmup_cycles_required: 3
+  bounded_autonomy_activation:
+    requires_recent_green_scorecards: 3
+    requires_no_regression_budget_breach: true
+    requires_gate_health_green: true
 
 artifact_proof:
   required_paths:

@@ -18,6 +18,16 @@ programs:
     mode: proposal_only
     owner: research_control
     priority: 1
+    decision_policy:
+      mode: hitl_warmup
+      hitl_warmup_cycles_required: 3
+      bounded_autonomy_after_warmup:
+        enabled: true
+        auto_accept_requirements:
+          - risk_level_low
+          - recommended_apply_path_shadow_trial
+          - objective_contract_present
+          - all_required_gates_green
     inputs:
       telemetry_paths:
         - os/data-telemetry/cron-logs/kloop-subsystem-bridge/
